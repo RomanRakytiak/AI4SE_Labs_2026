@@ -1,0 +1,16 @@
+{
+	"mcpServers": {
+		"my-mcp-server": {
+			"type": "stdio",
+			"command": "conda",
+			"args": [
+				"run",
+				"--no-capture-output",
+				"--prefix",
+				"Week_08_Dissecting/.venv",
+				"python",
+				"Week_08_Dissecting/Assignments/Task_7/server.py"
+			]
+		}
+	}
+}

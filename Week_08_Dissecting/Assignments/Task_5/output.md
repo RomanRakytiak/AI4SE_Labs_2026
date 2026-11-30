@@ -1,0 +1,1 @@
+I created new GitHub Copilot skill called `assignment-checklist`. Its `SKILL.md` is in the workspace skill directory, `.github/skills/assignment-checklist/`, so Copilot can discover it. The skill helps explain assignment requirements.

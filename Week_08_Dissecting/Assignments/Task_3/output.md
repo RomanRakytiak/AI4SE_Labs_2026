@@ -1,0 +1,1 @@
+I asked GitHub Copilot in VS Code to create AGENTS.md files for this repository. It created root AGENTS.md and Week 08 specific AGENTS.md. Copilot supports these project instruction files, so I did not need to use a slash command.
