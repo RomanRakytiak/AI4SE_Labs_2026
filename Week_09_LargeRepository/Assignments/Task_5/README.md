@@ -1,6 +1,5 @@
 # Task 5: Assistant Answer Evaluation
 
-Compare the four assistant setups using the original answer screenshots in [`../../data/answers/`](../../data/answers/).
 
 ## Ratings
 
