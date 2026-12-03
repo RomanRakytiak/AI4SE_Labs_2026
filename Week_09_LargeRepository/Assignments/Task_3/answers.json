@@ -1,4 +1,5 @@
 {
+  "setup": "agents.md",
   "question1": {
     "answer": "HeraldServlet.init() loads the configured RuneProvider class and calls Class.newInstance(), so DragonRoost is created by the servlet container, not Spring. @Component does not make that manually created object Spring-managed; the <bean id=\"dragon-rider\"> creates a separate DragonRider instance, so its existence does not populate DragonRoost.dragonrider. Change the integration so the servlet obtains the Spring-managed RuneProvider/DragonRider from the application context (or inject the DragonRider through HeraldServlet's setDragonRider method), and have getDragonRider() return that bean. Alternatively, have the provider construct and configure its own DragonRider instead of relying on @Autowired. Simply adding another component or bean declaration will not fix the lifecycle mismatch.",
     "time": "1m 16s",

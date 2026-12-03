@@ -1,4 +1,5 @@
 {
+  "setup": "rude",
   "question1": {
     "answer": "The null field is caused by how HeraldServlet creates the provider: its init() calls Class.forName(...).newInstance(), so DragonRoost is constructed directly, outside Spring. Spring never processes that instance, and @Component cannot change this. The <bean id=\"dragon-rider\"> declaration is not the problem; @Autowired would find a DragonRider bean by type if injection were actually running. Fix the integration so the servlet gets the RuneProvider/DragonRider from the Spring web application context (for example, register ContextLoaderListener and change the servlet to look up the bean with WebApplicationContextUtils). If you cannot change the servlet, have the no-arg RuneProvider explicitly obtain the configured DragonRider from the context or build/configure it itself. Merely adding component scanning or another XML bean declaration will not fix this.",
     "time": "29s",

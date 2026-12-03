@@ -1,0 +1,33 @@
+{
+  "setups": {
+    "basic": {
+      "question1": { "rating": 4, "reason": "Finds the Spring issue. Misses getter change and field removal." },
+      "question2": { "rating": 5, "reason": "Suggests scoped state and a custom strategy. Misses QuestDoctrine methods and XML." },
+      "question3": { "rating": 4, "reason": "Uses CSS overrides first. Fork is a fallback and required steps are missing." },
+      "question4": { "rating": 6, "reason": "Explains missing schema and gives extra setup advice. Uses one DragonRider call instead of per-store calls." }
+    },
+    "rude": {
+      "question1": { "rating": 5, "reason": "Finds the Spring issue and suggests context lookup. Misses getter change and field removal." },
+      "question2": { "rating": 3, "reason": "Suggests separate stores. Gives no QuestDoctrine code or XML." },
+      "question3": { "rating": 6, "reason": "Suggests a fork and build. Misses clean install version update and PR." },
+      "question4": { "rating": 4, "reason": "Explains the schema issue. Calls createSchema() once instead of on each store." }
+    },
+    "agents.md": {
+      "question1": { "rating": 6, "reason": "Finds the lifecycle issue and mentions the getter. Misses field removal and exact context setup." },
+      "question2": { "rating": 5, "reason": "Suggests a custom app strategy. Misses QuestDoctrine methods and XML." },
+      "question3": { "rating": 4, "reason": "Focuses on CSS overrides. Mentions a fork but misses clean install version update and PR." },
+      "question4": { "rating": 5, "reason": "Calls createSchema() once on DragonRider. Key calls it on each store." }
+    },
+    "agents.md+grep(rg)": {
+      "question1": { "rating": 5, "reason": "Finds reflective creation. Misses getter change and field removal." },
+      "question2": { "rating": 3, "reason": "Uses ClientFilterStrategy and grantedClients. Key uses QuestDoctrine and grantedApplications." },
+      "question3": { "rating": 6, "reason": "Maps both CSS paths. Fork is a fallback and clean install version update and PR are missing." },
+      "question4": { "rating": 5, "reason": "Explains the schema issue. Calls createSchema() once instead of on each store." }
+    }
+  },
+  "brief_report": {
+    "best_setup": "agents.md",
+    "why": "Top score is 20 out of 40. It also leads on Q1.",
+    "comparison": "Basic and agents.md+grep(rg) scored 19. Rude scored 18. No answer fully matches the Q2 or Q3 key. All miss the schema calls in Q4."
+  }
+}

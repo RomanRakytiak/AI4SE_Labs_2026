@@ -1,4 +1,5 @@
 {
+  "setup": "basic",
   "question1": {
     "answer": "HeraldServlet.init() loads the configured runeprovider class with Class.forName() and creates it directly with newInstance(); it does not retrieve the provider from Spring or perform dependency injection. Therefore DragonRoost is not a Spring-managed bean and its @Autowired DragonRider field stays null, even if a DragonRider bean is declared in Spring XML. To use Spring injection, start a Spring web application context (for example, with ContextLoaderListener) and change or wrap the servlet initialization to retrieve the managed DragonRoost/DragonRider from that context. Otherwise, make the RuneProvider initialize or receive DragonRider itself rather than relying on @Autowired. Ensure the runeprovider init-param contains the provider's fully qualified class name.",
     "time": "34s",

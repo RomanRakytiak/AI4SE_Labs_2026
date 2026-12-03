@@ -1,4 +1,5 @@
 {
+  "setup": "agents.md+grep(rg)",
   "question1": {
     "answer": "HeraldServlet.init() reads the runeprovider class name and creates it with Class.forName(className) followed by c.newInstance(). That instance is not created or managed by Spring, so Spring never processes its @Autowired field; adding @Component or declaring a DragonRider bean does not inject it into this separately constructed provider. The fix is to have the servlet obtain a Spring-managed RuneProvider/DragonRider from the web application context (with that context and bean configured), or otherwise provide the dependency explicitly. Evidence was gathered with rg against dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java, searching for Class.forName, newInstance, and runeprovider.",
     "time": "56s",
