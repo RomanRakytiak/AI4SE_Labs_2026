@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Question 4</title>
+</head>
+<body>
+  <main>
+    <h1>Question 4</h1>
+<p>I am trying to integrate DRAGONRIDER into my spring boot application project however it looks like there is some issue with driver or DRAGONRIDER and the db schema is not created.</p>
+<p>My configuration file:</p>
+<pre><code>@Configuration
+@ConditionalOnClass(DragonRider::class)
+class DragonCharter {
+
+    @field:Value(&quot;\${spring.dragon-rider.datasource.url}&quot;)
+    private lateinit var driverUrl: String
+
+    @field:Value(&quot;\${spring.datasource.driver-class-name}&quot;)
+    private lateinit var driverClass: String
+
+    @field:Value(&quot;\${spring.datasource.username}&quot;)
+    private lateinit var user: String
+
+    @field:Value(&quot;\${spring.datasource.password}&quot;)
+    private lateinit var password: String
+
+    @Bean
+    fun getDragonRider(): DragonRider {
+        val source = MysqlDataSource()
+        source.setURL(driverUrl)
+        source.password = password
+        source.user = user
+        val dragonrider = DragonRider()
+        dragonrider.relicVault = TreasuryLedger().apply { setDataSource(source) }
+        dragonrider.propertiesStore = CustodyLedger().apply { setDataSource(source) }
+        dragonrider.eventRepository = AuditLedger(source)
+        dragonrider.audit(true)
+        dragonrider.autoCreate(true)
+        return dragonrider
+    }
+}
+</code></pre>
+<p>When I debug this is how the datasource looks like:
+<a href="https://i.sstatic.net/381Gg.png" rel="nofollow noreferrer"><img src="https://i.sstatic.net/381Gg.png" alt="enter image description here" /></a></p>
+<p>but I do get this <code>BadSqlGrammarException</code> and I have no idea why it cannot create SQL tables for me in the database. The server is running and database is fine because I have other tables as well.</p>
+<p>My build.gradle.kts</p>
+<pre><code>    implementation(&quot;org.dragon-rider:dragon-rider-core:1.8.3&quot;)
+    implementation(&quot;org.dragon-rider:dragon-rider-web:1.8.3&quot;)
+    implementation(&quot;org.dragon-rider:dragon-rider-store-willow-ledger:1.8.3&quot;)
+    implementation(&quot;mysql:mysql-connector-java:8.0.30&quot;)
+</code></pre>
+<p>Any ideas why this happens?</p>
+  </main>
+</body>
+</html>

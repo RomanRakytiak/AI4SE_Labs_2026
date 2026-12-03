@@ -1,0 +1,22 @@
+{
+  "question1": {
+    "answer": "HeraldServlet.init() loads the configured runeprovider class with Class.forName() and creates it directly with newInstance(); it does not retrieve the provider from Spring or perform dependency injection. Therefore DragonRoost is not a Spring-managed bean and its @Autowired DragonRider field stays null, even if a DragonRider bean is declared in Spring XML. To use Spring injection, start a Spring web application context (for example, with ContextLoaderListener) and change or wrap the servlet initialization to retrieve the managed DragonRoost/DragonRider from that context. Otherwise, make the RuneProvider initialize or receive DragonRider itself rather than relying on @Autowired. Ensure the runeprovider init-param contains the provider's fully qualified class name.",
+    "time": "34s",
+    "tokens": "22k"
+  },
+  "question2": {
+    "answer": "TreasuryLedger stores a single ENABLE value per FEAT_UID (the JDBC feature table uses FEAT_UID as its primary key), so applications sharing that store necessarily share the same flag. Keep the feature definition, but store rollout state separately with a composite key such as (environment, application_id, feature_uid). Pass trusted application and environment identifiers in a ToggleContext to DragonRider.check(featureId, context), then use a custom ToggleDoctrine (or app-aware store) to read the scoped state. If using ToggleDoctrine, keep the base Feature enabled so its evaluator runs; its global disable can serve as a kill switch. Flamingo example: DEV/App1/TestFeature = ON and DEV/App2/TestFeature = OFF. Alternatively, give each application/environment its own database or schema. Calling TreasuryLedger.enable()/disable() against the shared feature row will remain global.",
+    "time": "45s",
+    "tokens": "30k"
+  },
+  "question3": {
+    "answer": "Do not edit the dependency JAR under IntelliJ's External Libraries or in your local Maven repository; that change is not portable and will be lost on a dependency update. Inspect the rendered page with browser DevTools to identify the table selector, then add an overriding CSS rule in your application. For DRAGONRIDER's embedded servlet console, the template requests ?rsc=css and ConsoleRenderer loads and caches the classpath resource dragonrider-embedded.css. You can package a customized copy at src/main/resources/dragonrider-embedded.css (append your rules and verify the application's resource is selected by the runtime classloader); restart the app after changes. If you use the Thymeleaf UI instead, add a custom stylesheet after the DRAGONRIDER styles by overriding the relevant view/header template. Flamingo example: to keep a wide console table from being clipped, try .widget-table { overflow-x: auto; } and .widget-table .table { width: 100%; } in your custom CSS. If the classpath override is not picked up or no supported customization hook is available, fork/build the dependency or replace its view rather than patching the JAR.",
+    "time": "44s",
+    "tokens": "20k"
+  },
+  "question4": {
+    "answer": "In the shown bean, no schema-creation method is called. DragonRider.autoCreate(true) only enables automatic creation of missing feature records; it does not create database tables. After wiring the JDBC stores, call dragonrider.createSchema() before using them, or preferably create the tables with a database migration tool in production. Also, driverClass is injected but never used, and this code constructs its own MysqlDataSource instead of using Spring Boot's configured DataSource. Prefer injecting that DataSource and passing the same instance to TreasuryLedger, CustodyLedger, and AuditLedger. Flamingo example (Kotlin): @Bean fun dragonRider(dataSource: DataSource) = DragonRider().apply { relicVault = TreasuryLedger().apply { setDataSource(dataSource) }; propertiesStore = CustodyLedger().apply { setDataSource(dataSource) }; eventRepository = AuditLedger(dataSource); createSchema() }. Verify the configured URL selects the intended existing database and the account has CREATE privileges. If createSchema() is already called elsewhere, the exception's nested MySQL message and failing SQL are needed to identify the specific grammar/database issue; BadSqlGrammarException alone does not establish that the driver is at fault.",
+    "time": "40s",
+    "tokens": "23k"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "question1": {
+    "answer": "The null field is caused by how HeraldServlet creates the provider: its init() calls Class.forName(...).newInstance(), so DragonRoost is constructed directly, outside Spring. Spring never processes that instance, and @Component cannot change this. The <bean id=\"dragon-rider\"> declaration is not the problem; @Autowired would find a DragonRider bean by type if injection were actually running. Fix the integration so the servlet gets the RuneProvider/DragonRider from the Spring web application context (for example, register ContextLoaderListener and change the servlet to look up the bean with WebApplicationContextUtils). If you cannot change the servlet, have the no-arg RuneProvider explicitly obtain the configured DragonRider from the context or build/configure it itself. Merely adding component scanning or another XML bean declaration will not fix this.",
+    "time": "29s",
+    "tokens": "9k"
+  },
+  "question2": {
+    "answer": "The stock TreasuryLedger has one ENABLE value per FEAT_UID, so if App1 and App2 use the same feature table, enabling TestFeature for one enables it for both. The simplest solution using the existing store is to give each application its own DragonRider feature store (separate database/schema or table set), and configure each app to use its own store; keep DEV/UAT data isolated too. Then App1 can enable TestFeature in its store while App2 leaves it disabled. If you need one shared table, this is not a configuration-only change: implement an app-aware store or add a state table keyed by (environment, application_id, feature_uid), and ensure both flag checks and admin updates use that full key. Do not use the shared TreasuryLedger.enable()/disable() methods for per-app changes; they update the single shared feature row.",
+    "time": "17s",
+    "tokens": "4k"
+  },
+  "question3": {
+    "answer": "For DRAGONRIDER's embedded console, the CSS is not loaded from your application's normal static folder: dragonrider-template.html requests ?rsc=css, and ConsoleRenderer serves the packaged dragonrider-embedded.css from the library and caches it. There is no built-in setting to append an application stylesheet. In IntelliJ, inspect the dragon-rider-web dependency (attach its sources if needed) to confirm the selectors. For a durable change, fork the matching DRAGONRIDER version, edit its dragonrider-embedded.css or add a custom stylesheet link to its template, build the fork, and point Maven at that artifact; don't patch the JAR in the local Maven cache. Flamingo example: to prevent a wide table being cut off, add `.widget-table .widget-content { overflow-x: auto; }` to the forked CSS, checking the rendered markup in browser DevTools. If your page is instead the Thymeleaf UI, override its view/header and link your own stylesheet after DRAGONRIDER's styles.",
+    "time": "20s",
+    "tokens": "4k"
+  },
+  "question4": {
+    "answer": "The shown bean never creates the DRAGONRIDER tables. autoCreate(true) only enables automatic creation of missing feature records; it does not create the database schema. After wiring the stores, call dragonrider.createSchema() once during startup, or create the tables with a migration tool. Flamingo example: add dragonrider.createSchema() immediately before returning the bean. The injected driverClass is unused; the code connects through its manually configured MysqlDataSource and spring.dragon-rider.datasource.url. If createSchema() is already called and fails, the question omits the nested MySQL error and exact SQL, so the BadSqlGrammarException alone is not enough to diagnose the SQL/driver issue. Also check that this URL targets the intended database and the account has DDL privileges.",
+    "time": "15s",
+    "tokens": "3k"
+  }
+}
