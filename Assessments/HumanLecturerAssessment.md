@@ -45,3 +45,19 @@
 | OS7. Consistency across requirements - consistent language and vocabulary, no semantically contradictive/conflicting requirements | Yes | 0.33 | |
 | OS8. Completeness - Make sure not to ignore requirements from the input documents | Yes | 0.33 | |
 | OS9. Blacklist - if an identified requirement is discarded because it is confiting, or nonsensical, it should also be recorded in separate section with explanation why it was discarded | Yes | 0.33 | |
+
+# Week 05 Designing
+- Awarded: 4.5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 1.5b
+- Commentary: drafting options first, deep diving second is nice, it lead to pretty comprehrensive and readable comparison at the end
+
+## Task 2
+- Awarded: 1b
+- Commentary: quite detailed and in-depth reiterations on the ADR; the resulting document looks good, but it lacks explicit reasoning behind the decision (the decision drivers indicate the parameters we are looking for, but we need explanation on how the selected architecture meets them, and how it is better than the others - such explanation CAN be inferred from other sections, but the issue is that every person will do this differently); the decision matrix, requirement coverage, component and data flow are great additions; the diagram should follow some formal convetion (Mermail, C4, UML, ...) over ASCII art, but it's great that is featured in the document
+
+## Task 3
+- Awarded: 2b
+- Commentary: the skill looks great - structured workflows, clear intent and quality checks; the speed gain you observed with skill is great - it should lead to need for less complex prompts and potentially less interactions with the LLM; the shortcomings of output quality can be mitigated by refining the skill; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
