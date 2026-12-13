@@ -61,3 +61,31 @@
 ## Task 3
 - Awarded: 2b
 - Commentary: the skill looks great - structured workflows, clear intent and quality checks; the speed gain you observed with skill is great - it should lead to need for less complex prompts and potentially less interactions with the LLM; the shortcomings of output quality can be mitigated by refining the skill; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
+
+# Week 06 Implementation
+- Awarded: 3.5b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: CLI commands are the most reasonable option here, so nice; nice touch about .git cleanup
+
+## Task 2
+- Awarded: 0.5b
+- Commentary: for code files, it would have been better to employ AST-based processing; since you are using line-based chunking, it is good that you mitigate context-based information loss by partial chunk overlap; great that you allow also non-python files
+
+## Task 3
+- Awarded: 1b
+- Commentary: for embedding, identifying tokens in code an hashing them is kind of unusual to me, but it counts as semantics, so it's nice for me - a more common approach was to use TF-IDF; however, and embedder model was the aim here; for storage a vector database would have been prefered over plain JSON
+
+## Task 4
+- Awarded: 0.5b
+- Commentary: cosine for vector similarity is the default, but usually also the best, so nice
+
+## Task 5
+- Awarded: 1b
+- Commentary: nice touch about using a prompt framework; good that your setup was able to deal with most test cases; nice that you analyse the failing cases 
+
+## Bonus 1
+- Awarded: 0b
+- Commentary: nothing submitted
